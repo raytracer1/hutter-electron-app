@@ -1,0 +1,192 @@
+# Last updated: May 16, 2025
+
+# Default rules for all bots
+User-agent: *
+# Allow crawling of most content
+Allow: /
+Allow: /products/
+Allow: /categories/
+Allow: /blog/
+Allow: /about/
+Allow: /contact/
+Allow: /faq/
+Allow: /support/
+
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /account/
+Disallow: /private/
+Disallow: /temp/
+Disallow: /checkout/
+Disallow: /cart/
+Disallow: /order-history/
+Disallow: /wishlist/
+Disallow: /saved-items/
+Disallow: /login/
+Disallow: /signup/
+Disallow: /reset-password/
+Disallow: /internal/
+Disallow: /maintenance/
+
+# Blocking backend functionality for now
+Disallow: /admin-api/
+Disallow: /graphql/
+Disallow: /wp-admin/
+Disallow: /wp-content/plugins/
+Disallow: /wp-includes/
+Disallow: /wp-json/
+Disallow: /cgi-bin/
+Disallow: /includes/
+Disallow: /vendor/
+
+# Blocking search-related pages and filters
+Disallow: /search/
+Disallow: /products/*?*query=
+Disallow: /products/*?*filter=
+Disallow: /products/*?*sort=
+Disallow: /*?*utm_source=
+Disallow: /*?*utm_medium=
+Disallow: /*?*utm_campaign=
+Disallow: /*?*fbclid=
+Disallow: /*?*gclid=
+
+# Blocking non-public versions of pages
+Disallow: /products/*/preview/
+Disallow: /blog/*/draft/
+Disallow: /duplicate-content/
+Disallow: /dev/
+Disallow: /test/
+Disallow: /staging/
+Disallow: /uat/
+Disallow: /beta/
+
+Disallow: /*.js$
+Disallow: /*.css$
+Disallow: /*.json$
+Disallow: /*.xml$
+Disallow: /*.pdf$
+Disallow: /*.txt$
+Disallow: /*.md$
+Disallow: /*.sql$
+Disallow: /*.csv$
+Disallow: /*.xlsx$
+
+# Blocking development files and source maps
+Disallow: /*.js.map$
+Disallow: /*.css.map$
+Disallow: /*.scss$
+Disallow: /*.sass$
+Disallow: /*.less$
+Disallow: /*.ts$
+Disallow: /*.tsx$
+Disallow: /*.jsx$
+Disallow: /*.git$
+Disallow: /*.svn$
+Disallow: /*.env$
+Disallow: /*.log$
+Disallow: /*.zip$
+Disallow: /*.tar$
+Disallow: /*.gz$
+Disallow: /*.sh$
+
+# Special rules for specific bots
+# Google crawler - allow most things
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+Disallow: /checkout/
+Disallow: /cart/
+
+# Google Image crawler
+User-agent: Googlebot-Image
+Allow: /images/
+Allow: /products/*/images/
+Allow: /uploads/
+Disallow: /admin/images/
+Disallow: /user-uploads/private/
+
+# Google Mobile crawler
+User-agent: Googlebot-Mobile
+Allow: /
+
+# Bing crawler
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Disallow: /checkout/
+Disallow: /cart/
+
+# Yahoo crawler
+User-agent: Slurp
+Allow: /
+Disallow: /admin/
+Disallow: /checkout/
+Disallow: /cart/
+
+# DuckDuckGo crawler
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /admin/
+Disallow: /checkout/
+Disallow: /cart/
+
+# Yandex crawler
+User-agent: Yandex
+Allow: /
+Disallow: /admin/
+Disallow: /checkout/
+Disallow: /cart/
+
+# Baidu crawler- found out it is helpful but will do more research
+User-agent: Baiduspider
+Allow: /
+Disallow: /admin/
+Disallow: /checkout/
+Disallow: /cart/
+
+# Blocking archive.org crawling to avoid outdated content being archived
+User-agent: ia_archiver
+Disallow: /
+
+# Blocking various social media crawlers as we dont want to leak
+User-agent: Twitterbot
+Allow: /products/
+Allow: /blog/
+Disallow: /admin/
+Disallow: /checkout/
+
+User-agent: facebookexternalhit
+Allow: /products/
+Allow: /blog/
+Disallow: /admin/
+Disallow: /checkout/
+
+User-agent: LinkedInBot
+Allow: /products/
+Allow: /blog/
+Disallow: /admin/
+Disallow: /checkout/
+
+# Blocking aggressive crawlers
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+# Enforce crawl delays and rate limits for bots
+User-agent: *
+Crawl-delay: 10
+
+# Todos for me- have to implement sitemap
+Sitemap: https://www.hutterproducts.com/sitemap.xml
+Sitemap: https://www.hutterproducts.com/product-sitemap.xml
+Sitemap: https://www.hutterproducts.com/category-sitemap.xml
+Sitemap: https://www.hutterproducts.com/blog-sitemap.xml

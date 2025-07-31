@@ -1,0 +1,480 @@
+{
+  "home": {
+    "documentTitle": "Inicio",
+    "hero": {
+      "title": "Tu Marca. Perfeccionada.",
+      "subtitle": "Haz tu Declaración en Todas Partes"
+    },
+    "sections": {
+      "essentials": {
+        "primaryText": "Esenciales.",
+        "secondaryText": "Todo lo que quieres, exactamente como lo quieres."
+      },
+      "productCategories": {
+        "primaryText": "Categorías de productos.",
+        "secondaryText": "Explora tus necesidades."
+      },
+      "clubs": {
+        "primaryText": "Clubes.",
+        "secondaryText": "Calidad de élite, como los profesionales."
+      }
+    },
+    "services": {
+      "primaryText": "Servicios.",
+      "secondaryText": "Potenciando tu visión."
+    },
+    "sustainability": {
+      "primaryText": "Sostenibilidad.",
+      "secondaryText": "Innovación para un futuro más verde."
+    },
+    "community": {
+      "primaryText": "Nuestra Comunidad",
+      "secondaryText": "Nuestra Fuerza Colectiva"
+    },
+    "customers": {
+      "primaryText": "Clientes",
+      "secondaryText": "Confiado por los líderes"
+    }
+  },
+  "features": [
+    {
+      "title": "Diseño de productos 3D realista.",
+      "description": "Detalle y precisión inigualables.",
+      "highlightText": "Fiel a la realidad"
+    },
+    {
+      "title": "Configurador de productos 3D.",
+      "description": "Diseña más de 200+ productos con facilidad",
+      "highlightText": "Producto 3D"
+    },
+    {
+      "title": "Animación y renderizado de productos 3D.",
+      "description": "Muestra características dinámicamente",
+      "highlightText": "Producto 3D"
+    },
+    {
+      "title": "Integración de realidad aumentada.",
+      "description": "Visualiza en entorno real.",
+      "highlightText": "Entorno real"
+    },
+    {
+      "title": "Sugerencias de diseño impulsadas por IA.",
+      "description": "Personalizado y tendencia.",
+      "highlightText": "Personalizado y tendencia"
+    },
+    {
+      "title": "Sostenibilidad.",
+      "description": "Ecológico y neutral en carbono.",
+      "highlightText": "Ecológico y neutral en carbono."
+    },
+    {
+      "title": "Entrega rápida.",
+      "description": "Producción eficiente y entrega puntual.",
+      "highlightText": "Producción eficiente y entrega puntual."
+    },
+    {
+      "title": "Soporte al cliente mejorado.",
+      "description": "Asistencia de expertos 24/7.",
+      "highlightText": "Asistencia de expertos 24/7."
+    },
+    {
+      "title": "Análisis robustos.",
+      "description": "Perspectivas detalladas y tendencias del mercado.",
+      "highlightText": "Perspectivas detalladas y tendencias del mercado."
+    },
+    {
+      "title": "Soluciones escalables.",
+      "description": "Gestión eficiente de pedidos a granel.",
+      "highlightText": "Gestión eficiente de pedidos a granel."
+    },
+    {
+      "title": "Investigación global.",
+      "description": "Soporte internacional y multilingüe.",
+      "highlightText": "Soporte internacional y multilingüe."
+    }
+  ],
+  "slides": {
+    "essentials": [
+      {
+        "category": "EVENTOS DEPORTIVOS",
+        "title": "Tu evento, inolvidable.",
+        "alt": "Camiseta deportiva azul con logo Finisher"
+      },
+      {
+        "category": "REGALOS CORPORATIVOS",
+        "title": "Regala con propósito.",
+        "alt": "Libreta azul con bolígrafo"
+      },
+      {
+        "category": "FESTIVALES",
+        "title": "Momentos que perduran.",
+        "alt": "Pulseras de festival azules"
+      },
+      {
+        "category": "GIMNASIO",
+        "title": "Rendimiento con propósito.",
+        "alt": "Pulseras de festival azules"
+      },
+      {
+        "category": "HOSPITALIDAD",
+        "title": "Confort, sostenibilidad redefinida.",
+        "alt": "Camiseta deportiva azul con logo Finisher"
+      },
+      {
+        "category": "RETAIL",
+        "title": "Alegría en cada transporte.",
+        "alt": "Libreta azul con bolígrafo"
+      },
+      {
+        "category": "YOGA",
+        "title": "Equilibrio en cada respiración.",
+        "alt": "Pulseras de festival azules"
+      },
+      {
+        "category": "UNIFORMES DE TRABAJO",
+        "title": "Confort, perfeccionado.",
+        "alt": "Pulseras de festival azules"
+      },
+      {
+        "category": "VOLUNTARIADO",
+        "title": "Juntos por un cambio.",
+        "alt": "Pulseras de festival azules"
+      },
+      {
+        "category": "FERIAS",
+        "title": "Diseñado para la alegría.",
+        "alt": "Pulseras de festival azules"
+      }
+    ],
+    "clubs": [
+      {
+        "category": "FÚTBOL",
+        "title": "Libera el potencial de tu equipo.",
+        "alt": "Kit de fútbol con escudo del club"
+      },
+      {
+        "category": "CICLISMO",
+        "title": "Pedalea juntos, gana juntos.",
+        "alt": "Jersey de ciclismo en pista"
+      },
+      {
+        "category": "GIMNASIA",
+        "title": "Domina cada movimiento, como uno solo.",
+        "alt": "Gimnasta en pleno salto"
+      },
+      {
+        "category": "TENIS",
+        "title": "Sirve con precisión, domina juntos.",
+        "alt": "Raqueta y pelota de tenis"
+      },
+      {
+        "category": "BALONCESTO",
+        "title": "Domina la cancha, como equipo.",
+        "alt": "Tiro a canasta de baloncesto"
+      },
+      {
+        "category": "BALONMANO",
+        "title": "Agarra, ejecuta. Triunfa juntos.",
+        "alt": "Jugador de balonmano en acción"
+      },
+      {
+        "category": "VOLEIBOL",
+        "title": "Coloca, remata. Conquista juntos.",
+        "alt": "Voleibol sobre la red"
+      },
+      {
+        "category": "RUGBY",
+        "title": "Afronta cada desafío, como uno solo.",
+        "alt": "Balón de rugby en el barro"
+      },
+      {
+        "category": "FLOORBALL",
+        "title": "Controla el juego, como equipo.",
+        "alt": "Palo y bola de floorball"
+      },
+      {
+        "category": "RUNNING",
+        "title": "Corre con poder, gana como uno.",
+        "alt": "Corredor cruzando la línea de meta"
+      }
+    ]
+  },
+  "sustainabilitySlides": [
+    {
+      "title": "Nuestro Compromiso con la Sostenibilidad",
+      "description": "Dedicados a un Futuro Más Verde.",
+      "description2": "En el corazón de nuestra misión hay una dedicación inquebrantable a la sostenibilidad…",
+      "description3": "Creemos que liderar con el ejemplo es la clave para inspirar el cambio…"
+    },
+    {
+      "title": "Materiales Ecológicos",
+      "description": "Construyendo con la Naturaleza en Mente.",
+      "description2": "Nuestro compromiso con la sostenibilidad comienza con los materiales que usamos…",
+      "description3": "Desde recursos renovables hasta contenido reciclado…"
+    },
+    {
+      "title": "Fabricación Sostenible",
+      "description": "Creando Responsablemente.",
+      "description2": "En el centro de nuestro proceso de producción está el compromiso con la fabricación sostenible…",
+      "description3": "Crear responsablemente significa repensar los métodos de fabricación tradicionales…"
+    },
+    {
+      "title": "Huella de Carbono",
+      "description": "Reducir Nuestra Huella.",
+      "description2": "Nuestro viaje hacia un futuro sostenible comienza con un enfoque claro en reducir nuestra huella de carbono…",
+      "description3": "Reducir nuestra huella significa tomar medidas decisivas para disminuir nuestras emisiones de carbono…"
+    },
+    {
+      "title": "Reimaginar, Reutilizar, Reciclar",
+      "description": "Programas de Reciclaje.",
+      "description2": "Nuestro compromiso con la sostenibilidad va más allá de crear productos ecológicos…",
+      "description3": "Reimaginar el ciclo de vida de nuestros productos está en el centro de nuestro enfoque…"
+    },
+    {
+      "title": "Certificaciones y Estándares",
+      "description": "Certificado para la Sostenibilidad.",
+      "description2": "Nuestro compromiso con la sostenibilidad no es solo algo de lo que hablamos…",
+      "description3": "Cada certificación que obtenemos representa un riguroso proceso de evaluación…"
+    },
+    {
+      "title": "Innovando para un Mañana",
+      "description": "Prácticas Innovadoras.",
+      "description2": "La innovación está en el corazón de nuestro viaje hacia la sostenibilidad…",
+      "description3": "Exploramos constantemente nuevas ideas, invertimos en investigación de vanguardia…"
+    },
+    {
+      "title": "Historias Reales, Impacto Real",
+      "description": "Historias de Impacto.",
+      "description2": "Detrás de cada iniciativa de sostenibilidad que emprendemos…",
+      "description3": "Nuestras historias de impacto son más que simples testimonios…"
+    }
+  ],
+  "communityCards": [
+    {
+      "title": "Nuestro Equipo",
+      "descriptionHeader": "¿Quieres unirte a nuestro equipo?",
+      "description": [
+        "Nuestro talentoso equipo es la fuerza impulsora detrás de todo lo que logramos…",
+        "Contáctanos en marketing@hutterproducts.com para conocer más sobre oportunidades con nosotros."
+      ]
+    },
+    {
+      "title": "Asóciate con nosotros",
+      "descriptionHeader": "¿Interesado en convertirte en proveedor?",
+      "description": [
+        "Únete a nuestra red de proveedores de confianza…",
+        "Contáctanos en social@hutterproducts.com para explorar oportunidades de colaboración."
+      ]
+    },
+    {
+      "title": "Únete al movimiento",
+      "descriptionHeader": "¿Listo para unirte a nosotros?",
+      "description": [
+        "Únete a una vibrante comunidad de individuos apasionados…",
+        "Contáctanos en sales@hutterproducts.com para saber más…"
+      ]
+    },
+    {
+      "title": "Visión compartida",
+      "descriptionHeader": "",
+      "description": ["Empujamos los límites de la innovación y la excelencia…"]
+    },
+    {
+      "title": "Celebrando la excelencia",
+      "descriptionHeader": "",
+      "description": [
+        "Estamos orgullosos de ser reconocidos por nuestra inquebrantable dedicación a la calidad…"
+      ]
+    }
+  ],
+  "itemsData": [
+    { "name": "Bolsas" },
+    { "name": "Pelotas" },
+    { "name": "Mantas" },
+    { "name": "Botellas" },
+    { "name": "Gafas" },
+    { "name": "Guantes" },
+    { "name": "Gorros" },
+    { "name": "Sudaderas" },
+    { "name": "Chaquetas" },
+    { "name": "Cordón" },
+    { "name": "Medalla" },
+    { "name": "Cuadernos" },
+    { "name": "Deportes" },
+    { "name": "Mallas" },
+    { "name": "Tops" },
+    { "name": "Toallas" },
+    { "name": "Chándales" },
+    { "name": "Paraguas" },
+    { "name": "Escritura" },
+    { "name": "Yoga" },
+    { "name": "Embalaje" },
+    { "name": "Pantalones" },
+    { "name": "Mangas" },
+    { "name": "Calcetines" }
+  ],
+  "shop": {
+    "title": "Tienda",
+    "header": {
+      "filter": "Filtrar",
+      "reset": "Restablecer",
+      "search": "Encuentra el producto que estás buscando",
+      "searchResult": "Resultados de búsqueda para",
+      "clear": "Limpiar búsqueda",
+      "loading": "Cargando",
+      "searching": "Buscando",
+      "error": "Error",
+      "noResults": "No se encontraron productos",
+      "category": [
+        "Bolsas",
+        "Mantas",
+        "Botellas",
+        "Gafas",
+        "Guantes",
+        "Gorras",
+        "Sudaderas",
+        "Chaquetas",
+        "Cordón",
+        "Medalla",
+        "Cuadernos",
+        "Deportes",
+        "Mallas",
+        "Camisetas",
+        "Toallas",
+        "Chándales",
+        "Paraguas",
+        "Escritura",
+        "Yoga"
+      ],
+      "sortBy": [
+        "Ordenar por",
+        "Precio: De menor a mayor",
+        "Precio: De mayor a menor",
+        "A-Z",
+        "Z-A"
+      ]
+    },
+    "sidebar": {
+      "categories": [
+        {
+          "name": "Esenciales",
+          "items": [
+            "Cualquiera",
+            "Ropa Casual",
+            "Regalos Corporativos",
+            "Aficionados",
+            "Festivales",
+            "Gimnasio",
+            "Hostelería",
+            "Ropa de Ocio",
+            "Estilo de Vida",
+            "Minorista",
+            "Eventos Deportivos",
+            "Voluntariado",
+            "Uniforme de Trabajo",
+            "Yoga"
+          ]
+        },
+        {
+          "name": "Clubes",
+          "items": [
+            "Cualquiera",
+            "Fútbol Americano",
+            "Béisbol",
+            "Baloncesto",
+            "Críquet",
+            "Ciclismo",
+            "Equipamiento para Fans",
+            "Fútbol",
+            "Fútsal",
+            "Gimnasia",
+            "Balonmano",
+            "Hockey sobre Hielo",
+            "Rugby",
+            "Running",
+            "Tenis",
+            "Voleibol"
+          ]
+        },
+        {
+          "name": "Sostenibilidad",
+          "items": [
+            "Cualquiera",
+            "Materiales de Base Biológica",
+            "Carbono Neutral",
+            "Diseño Circular",
+            "CO2 Capturado",
+            "Certificado FSC",
+            "Plástico Destinado al Océano",
+            "Orgánico",
+            "Material Reciclado",
+            "Fuentes de Energía Renovable"
+          ]
+        },
+        {
+          "name": "Colecciones",
+          "items": ["Ofertas", "Más Vendidos", "Novedades"]
+        },
+        { "name": "Clubes" },
+        { "name": "Sostenibilidad" },
+        { "name": "Nuestro Trabajo" }
+      ],
+      "footer": {
+        "h1": "¿No Encuentras Tu Producto?",
+        "h2": "Sube tus imágenes y crearemos el producto exacto que necesitas, listo para que lo personalices.",
+        "h3": "Subir Modelos"
+      }
+    },
+    "promoBanner": {
+      "desc1": "Descubre productos ecológicos que reducen tu huella",
+      "desc2": "Comparte tu presupuesto y te ayudaremos a conseguirlo"
+    }
+  },
+  "overview": {
+    "title": "Estilo",
+    "description": "Elige tu diseño",
+    "yourDesign": "Tu diseño",
+    "inspiration": "Inspiraciones",
+    "inspirationText": "Inspiración",
+    "help": {
+      "title": "¿Necesitas Ayuda Con Tu Diseño?",
+      "description": "Sube tu imagen de referencia y crearemos el diseño exacto que necesitas, listo para que lo personalices."
+    },
+    "price": {
+      "title": "Cantidad",
+      "description": "Elige la cantidad exacta que necesitarás",
+      "piece": "unidad"
+    },
+    "size": {
+      "title": "Talla",
+      "description": "Elige la talla perfecta"
+    },
+    "category": {
+      "men": "Hombre",
+      "women": "Mujer"
+    },
+    "sizeHelper": {
+      "title": "¿Necesitas Ayuda Con Tu Talla?",
+      "description": "Obtén una mejor comprensión de cómo elegir las tallas."
+    }
+  },
+  "material": "¿Quieres saber más sobre este Producto?",
+  "bag": {
+    "produced": "Producido En:",
+    "days": "Días",
+    "addToBag": "Añadir a la Bolsa"
+  },
+  "menu": {
+    "shop": "Tienda",
+    "baseball": "Béisbol",
+    "basketball": "Baloncesto",
+    "cricket": "Críquet",
+    "cycling": "Ciclismo",
+    "events": "Eventos",
+    "floorball": "Floorball",
+    "football": "Fútbol",
+    "gymnastics": "Gimnasia",
+    "handball": "Balonmano",
+    "hospitality": "Hostelería"
+  }
+}
