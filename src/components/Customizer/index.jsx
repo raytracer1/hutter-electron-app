@@ -34,7 +34,7 @@ import {
 } from "../../constants/constants";
 import { IMAGE_CATEGORIES } from "../../utills/imageCategories";
 
-const SERVER_URL = process.env.REACT_APP_SERVER_URL;
+const SERVER_URL = import.meta.env.VITE_SERVER_URL;
 const dracoLoader = new DRACOLoader();
 dracoLoader.setDecoderPath("/libs/draco/");
 const loader = new GLTFLoader();
@@ -42,7 +42,7 @@ loader.setDRACOLoader(dracoLoader);
 loader.setMeshoptDecoder(MeshoptDecoder);
 
 const Customizer = ({ productId, userId }) => {
-  const profileLoading = {};
+  const profileLoading = false;
   const profileColors = {};
   const profileLogos = {};
   const loginState = {};
@@ -352,6 +352,19 @@ const Customizer = ({ productId, userId }) => {
         setCurPatternPrints(newCurPatternPrints);
         productLogoSlotsRef.current = productLogoDesignsRef.current.length;
         modelLoadingRef.current = "success";
+
+        if (!(animationSceneDataRef.current)) {
+          await loadAnimation(
+            baseModelUrl,
+            loader,
+            sceneDataRef,
+            animationSceneDataRef,
+            animationMappingsRef,
+            mixerRef,
+            setAnimations
+          );
+        }
+
         setModelLoading("success");
       },
       null,
@@ -375,6 +388,9 @@ const Customizer = ({ productId, userId }) => {
     }
 
     const data = response.data;
+    if (!data) {
+      return;
+    }
 
     const newEnvironment = { ...ENV_DEFAULT, ...data?.environment };
 
@@ -736,22 +752,12 @@ const Customizer = ({ productId, userId }) => {
 
         materialPartsRef.current = newMaterialParts;
 
-        if (!(animationSceneDataRef.current)) {
-          loadAnimation(
-            product.baseModel,
-            loader,
-            sceneDataRef,
-            animationSceneDataRef,
-            animationMappingsRef,
-            mixerRef,
-            setAnimations
-          );
-        }
-
         setIsReady(true);
       }
 
       if (!profileLoading && modelLoading === "success") {
+        console.log("construct");
+        console.log(materialPartsRef.current);
         constructScene();
       }
     },
@@ -817,7 +823,7 @@ const Customizer = ({ productId, userId }) => {
     });
 
     const design = {
-      productId: product._id,
+      productId: productId,
       designType: designType,
       userId: loginState?.user?.user?.userId || "",
       fullPrintColors: curFullPrintColors || [],
@@ -841,7 +847,7 @@ const Customizer = ({ productId, userId }) => {
     <div className="font-inter w-full h-full relative bg-[#F6F6F6]">
       <MemoizedConfigurator
         ref={configuratorRef}
-        dashboard={false}
+        dashboard={true}
         environmentRef={environmentRef}
         hdrTextureRef={hdrTextureRef}
         isLoading={!isReady}

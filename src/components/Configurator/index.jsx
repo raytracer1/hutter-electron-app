@@ -31,6 +31,7 @@ const Configurator = forwardRef(({
   selectedPartPro,
   viewSettingsRef,
 }, ref) => {
+  console.log("isLoading", isLoading);
   const [selectedPose, setSelectedPose] = useState(selectedPosePro || 0);
   const [animationLoaded, setAnimationLoaded] = useState(false);
   const [selectedAnimate, setSelectedAnimate] = useState({
