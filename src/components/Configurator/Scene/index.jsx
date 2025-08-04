@@ -15,7 +15,6 @@ import {
   ToneMappingMode
 } from 'postprocessing';
 import Model from "./Model";
-import OrbitObjectControls from "./OrbitObjectControls";
 import Environment from "./Environment";
 import destroyScene from "../../../utills/configurator/destroyScene";
 import getCaptures from "../../../utills/configurator/getCaptures";
@@ -31,7 +30,6 @@ const Scene = forwardRef(({
   sceneData,
   distanceInfo,
   materialPartsRef,
-  zoomSettingRef,
   viewSettingsRef,
 }, ref) => {
   const glRef = useRef(null);
@@ -39,7 +37,6 @@ const Scene = forwardRef(({
   const sceneRef = useRef(null);
 
   const canvasRef = useRef(null);
-  const orbitRef = useRef(null);
   const envRef = useRef(null);
   const hueEffectRef = useRef(null);
   const composerRef = useRef(null);
@@ -51,43 +48,6 @@ const Scene = forwardRef(({
   const reRender = useCallback(() => {
     invalidate();
   }, []);
-
-  const getObjectPosHelper = () => {
-    if (!sceneRef.current) {
-      return null;
-    }
-
-    const meshGroup = sceneRef.current.children[0];
-
-    return {
-      rotation: new THREE.Vector3(
-        meshGroup.rotation.x,
-        meshGroup.rotation.y,
-        meshGroup.rotation.z
-      ),
-      position: new THREE.Vector3(
-        meshGroup.position.x,
-        meshGroup.position.y,
-        meshGroup.position.z,
-      )
-    };
-  }
-
-  const gotoObjectPosHelper = (posAndRot) => {
-    if (!sceneRef.current || !posAndRot) {
-      return null;
-    }
-
-    const meshGroup = sceneRef.current.children[0];
-    meshGroup.position.x = posAndRot.position.x;
-    meshGroup.position.y = posAndRot.position.y;
-    meshGroup.position.z = posAndRot.position.z;
-    meshGroup.rotation.x = posAndRot.rotation.x;
-    meshGroup.rotation.y = posAndRot.rotation.y;
-    meshGroup.rotation.z = posAndRot.rotation.z;
-
-    reRender();
-  }
 
   const getCapturesHelper = (
     posesCount, selectedPose,
@@ -122,35 +82,6 @@ const Scene = forwardRef(({
     );
   }
 
-  const setOrbit = (value) => {
-    if (orbitRef.current) {
-      orbitRef.current.setOrbit(value);
-    }
-  }
-
-  const getOrbitCount = () => {
-    if (orbitRef.current) {
-      return orbitRef.current.getOrbitCount();
-    }
-  }
-
-  const setExposure = (exposure) => {
-    if (glRef.current) {
-      glRef.current.toneMappingExposure = exposure;
-    }
-  }
-
-  const setEnvPara = (type, type1, type2, value) => {
-    if (type === "exposure") {
-      setExposure(value);
-    } else if (envRef.current) {
-      const setEnvPara = envRef.current.getSetEnvPara();
-      if (setEnvPara) {
-        setEnvPara(type, type1, type2, value);
-      }
-    }
-  }
-
   const addSceneData = (toAddSceneData) => {
     if (!sceneRef.current) {
       return;
@@ -161,75 +92,13 @@ const Scene = forwardRef(({
     sceneRef.current.children[0].add(toAddSceneData);
   }
 
-  const showAnimate = (show) => {
-    if (!sceneRef.current) {
-      return;
-    }
-
-    const sceneData = sceneRef.current.children[0];
-    if (!sceneData) {
-      return [];
-    }
-
-    sceneData.children.forEach((child) => {
-      if (child.name === "static") {
-        child.visible = !show;
-      } else if (child.name === "animate") {
-        child.visible = show;
-      }
-    });
-
-    reRender();
-  }
-
   useImperativeHandle(ref, () => ({
-    getCamera: () => {
-      return cameraRef.current;
-    },
-    getCanvas: () => {
-      return canvasRef.current;
-    },
-    getSetOrbit: () => {
-      return setOrbit;
-    },
-    getGetOrbitCount: () => {
-      return getOrbitCount;
-    },
-    getObjectPos: () => {
-      return getObjectPosHelper;
-    },
-    gotoObjectPos: () => {
-      return gotoObjectPosHelper;
-    },
     getCaptures: () => {
       return getCapturesHelper; 
-    },
-    getSceneData: () => {
-      if (sceneRef.current) {
-        return sceneRef.current.children[0];
-      } else {
-        return null;
-      }
-    },
-    getReRender: () => {
-      return reRender;
-    },
-    getSetHdr: () => {
-      if (envRef.current) {
-        return envRef.current.getSetHdr();
-      } else {
-        return null;
-      }
-    },
-    getSetEnvPara: () => {
-      return setEnvPara;
     },
     getAddSceneData: () => {
       return addSceneData;
     },
-    getShowAnimate: () => {
-      return showAnimate;
-    }
   }));
 
   const prepareCamera = (camera, viewDistance) => {
@@ -316,7 +185,7 @@ const Scene = forwardRef(({
         sceneRef.current = scene;
 
         /* auto center */
-        autoCenter(orbitRef, sceneData, distanceInfo.viewDistance,
+        autoCenter(sceneData, distanceInfo.viewDistance,
           viewSettingsRef.current?.[0], reRender);
       }}
       frameloop="demand"
@@ -324,15 +193,6 @@ const Scene = forwardRef(({
       <Model
         sceneData={sceneData}
         composerRef={composerRef}
-      />
-      <OrbitObjectControls
-        ref={orbitRef}
-        dashboard={dashboard}
-        zoomSettingRef={zoomSettingRef}
-        distanceInfo={distanceInfo}
-        canvasRef={canvasRef}
-        sceneRef={sceneRef}
-        reRender={reRender}
       />
       <Environment
         ref={envRef}

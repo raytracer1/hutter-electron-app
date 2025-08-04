@@ -13,7 +13,6 @@ import createMaterial from "../../utills/configurator/createMaterial";
 import getViewDistance from "../../utills/configurator/getViewDistance";
 import generateFullPrintTex from "../../utills/configurator/generateFullPrintTex";
 import useCachedHdr from "../../utills/configurator/useCachedHdr";
-import constructUploadDesigns from "../../utills/configurator/constructUploadDesigns";
 import extractLogoImages from "../../utills/configurator/extractLogoImages";
 import extractLogoDesigns from "../../utills/configurator/extractLogoDesigns";
 import constructLogosInfo from "../../utills/configurator/constructLogosInfo";
@@ -31,10 +30,10 @@ import {
   DEFAULT_LOGO_TILING,
   CAMERA_FOV,
   ENV_DEFAULT,
+  SERVER_URL,
 } from "../../constants/constants";
 import { IMAGE_CATEGORIES } from "../../utills/imageCategories";
 
-const SERVER_URL = import.meta.env.VITE_SERVER_URL;
 const dracoLoader = new DRACOLoader();
 dracoLoader.setDecoderPath("/libs/draco/");
 const loader = new GLTFLoader();
@@ -43,9 +42,8 @@ loader.setMeshoptDecoder(MeshoptDecoder);
 
 const Customizer = ({ productId, userId }) => {
   const profileLoading = false;
-  const profileColors = {};
-  const profileLogos = {};
-  const loginState = {};
+  const profileColors = [];
+  const profileLogos = []
 
   const [isReady, setIsReady] = useState(false);
   const [submitEnd, setSubmitEnd] = useState(true);
@@ -78,9 +76,6 @@ const Customizer = ({ productId, userId }) => {
   const mixerRef = useRef(null);
 
   const captureSettingsRef = useRef([]);
-  const zoomSettingRef = useRef({
-    near: null, far: null,
-  });
   const modelUvRef = useRef(0);
   const logoTilingRef = useRef(DEFAULT_LOGO_TILING);
   const [curFullPrintType, setCurFullPrintType] = useState("");
@@ -400,13 +395,6 @@ const Customizer = ({ productId, userId }) => {
 
     captureSettingsRef.current = data?.captures || [];
 
-    if (data?.zoom?.near) {
-      zoomSettingRef.current.near = data.zoom.near;
-    }
-    if (data?.zoom?.far) {
-      zoomSettingRef.current.far = data.zoom.far;
-    }
-
     const parts = data?.materials;
     const partsMaterial = Object.keys(parts).map((key) => {
       return {
@@ -478,51 +466,50 @@ const Customizer = ({ productId, userId }) => {
         const newMaterialParts = [];
 
         /* swap color */
-        {
-          const colors = productColorDesignsRef.current?.map((item) => {
-            if (item.color.includes("#")) {
-              return hexToRgba(item.color);
-            } else if (item.color.includes("rgba")) {
-              return hexToRgba(rgbaToHex(item.color));
-            } else {
-              return item.color;
-            }
-          });
+        const colors = productColorDesignsRef.current?.map((item) => {
+          if (item.color.includes("#")) {
+            return hexToRgba(item.color);
+          } else if (item.color.includes("rgba")) {
+            return hexToRgba(rgbaToHex(item.color));
+          } else {
+            return item.color;
+          }
+        });
 
-          const uniqueColors = colors?.filter((color, index) => {
-            return colors?.indexOf(color) === index;
-          });
+        const uniqueColors = colors?.filter((color, index) => {
+          return colors?.indexOf(color) === index;
+        });
 
-          swapColorDesignsRef.current =
-            productColorDesignsRef.current.map((item, index) => {
-              const material = partsMaterialRef.current?.[index];
-              let source = "product"
-              let color = item.color;
+        swapColorDesignsRef.current =
+          productColorDesignsRef.current.map((item, index) => {
+            const material = partsMaterialRef.current?.[index];
+            let source = "product"
+            let color = item.color;
 
-              if (material) {
-                const colorLimit = material?.colorLimit ?? false;
-                if (!colorLimit && profileColors.length > 0) {
-                  const preIndex = uniqueColors.findIndex(
-                    uColor => uColor === colors[index]
-                  );
+            if (material) {
+              const colorLimit = material?.colorLimit ?? false;
+              if (!colorLimit && profileColors.length > 0) {
+                const preIndex = uniqueColors.findIndex(
+                  uColor => uColor === colors[index]
+                );
 
-                  if (preIndex < profileColors.length) {
-                    if (isValidHexColor(profileColors?.[preIndex]?.color)) {
-                      source = "profile";
-                      color = hexToRgba(profileColors[preIndex].color);
-                    }
+                if (preIndex < profileColors.length) {
+                  if (isValidHexColor(profileColors?.[preIndex]?.color)) {
+                    source = "profile";
+                    color = hexToRgba(profileColors[preIndex].color);
                   }
                 }
               }
-
-              return {
-                ...item,
-                source: source,
-                color: color
-              }
             }
-          );
-        }
+
+            return {
+              ...item,
+              source: source,
+              color: color
+            }
+          }
+        );
+        
 
         const uniqueFullPrintColors = curFullPrintColors?.filter((color, index) => {
           return curFullPrintColors?.indexOf(color) === index;
@@ -756,8 +743,6 @@ const Customizer = ({ productId, userId }) => {
       }
 
       if (!profileLoading && modelLoading === "success") {
-        console.log("construct");
-        console.log(materialPartsRef.current);
         constructScene();
       }
     },
@@ -782,7 +767,6 @@ const Customizer = ({ productId, userId }) => {
     if (!configuratorRef.current) {
       return;
     }
-    const designParts = {};
 
     setSubmitEnd(false);
     const screenshots = configuratorRef.current.getCaptures(
@@ -793,43 +777,9 @@ const Customizer = ({ productId, userId }) => {
       return;
     }
 
-    const logoAndPatternUploadInfo = constructUploadDesigns(
-      false,
-      swapLogoImagesRef.current || [],
-      swapLogoDesignsRef.current || [],
-      curPatternPrints,
-    );
-
-    const patternDesigns = logoAndPatternUploadInfo.patternDesigns;
-    materialPartsRef.current.forEach((item, index) => {
-      const colorInfo = swapColorDesignsRef.current?.[index];
-
-      let uploadPattern = null;
-      if ((patternDesigns?.[index]?.type === 0 && patternDesigns?.[index]?.key !== "") ||
-        (patternDesigns?.[index]?.type === 1 && Number.isInteger(patternDesigns?.[index]?.key))) {
-        uploadPattern = {
-          ...patternDesigns?.[index],
-          name: patternDesigns?.[index]?.key
-        }
-      }
-
-      designParts[item.key] = {
-        colorInfo: {
-          color: colorInfo.color ?? "rgba(255,255,255,1)",
-          gradientPosition: colorInfo.gradientPosition,
-        },
-        pattern: uploadPattern,
-      };
-    });
-
     const design = {
       productId: productId,
-      designType: designType,
-      userId: loginState?.user?.user?.userId || "",
-      fullPrintColors: curFullPrintColors || [],
-      logoImages: logoAndPatternUploadInfo?.logoImages || [],
-      logoDesigns: logoAndPatternUploadInfo?.logoDesigns || [],
-      designParts: designParts,
+      userId: userId,
       images: screenshots,
     };
 
@@ -850,8 +800,8 @@ const Customizer = ({ productId, userId }) => {
         dashboard={true}
         environmentRef={environmentRef}
         hdrTextureRef={hdrTextureRef}
-        isLoading={!isReady}
         /* glb data */
+        isLoading={!isReady}
         sceneData={sceneDataRef.current}
         posesCount={posesCountRef.current}
         distanceInfo={distanceInfoRef.current}
@@ -859,7 +809,6 @@ const Customizer = ({ productId, userId }) => {
         animations={animations}
         mixerRef={mixerRef}
         materialPartsRef={materialPartsRef}
-        zoomSettingRef={zoomSettingRef}
         viewSettingsRef={viewSettingsRef}
       />
     </div>

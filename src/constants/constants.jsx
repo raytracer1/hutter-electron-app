@@ -127,7 +127,7 @@ export const LOGO_MATERIAL_ALPHA_SETTING = [
   "High_Gloss_Print",
 ]
 
-export const SERVER_URL = process.env.REACT_APP_SERVER_URL;
+export const SERVER_URL = import.meta.env.VITE_SERVER_URL;
 
 export  const ENV_PARA = [
   { str: "exposure",     value: "exposure",   default: 1.1,  min: 0.0,  max: 10     },

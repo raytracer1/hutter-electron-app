@@ -1,7 +1,6 @@
 import * as THREE from "three";
 
 const autoCenter = (
-  orbitRef,
   sceneData,
   viewDistance,
   viewSetting,
@@ -9,10 +8,6 @@ const autoCenter = (
 ) => {
   if (!sceneData) {
     return;
-  }
-
-  if (orbitRef.current) {
-    orbitRef.current.setOrbit(false);
   }
 
   const targetPosition = new THREE.Vector3();
@@ -45,10 +40,6 @@ const autoCenter = (
 
     if (posArrive || elapsedTime > 5000) {
       meshGroup.position.copy(targetPosition);
-
-      if (orbitRef.current) {
-        orbitRef.current.setOrbit(true);
-      }
 
       clearInterval(moveInterval);
       moveInterval = null;
