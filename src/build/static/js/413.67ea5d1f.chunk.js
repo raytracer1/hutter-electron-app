@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkhutter_client=self.webpackChunkhutter_client||[]).push([[413],{1413:(t,e,u)=>{u.r(e),u.d(e,{default:()=>a});var s=u(9950),n=u(300),c=u(8429),r=u(9080),l=u(4414);const a=()=>{const t=(0,c.Zp)(),e=(0,n.d4)((t=>t.auth.login));return(0,s.useEffect)((()=>{var u;null!==(u=e.user)&&void 0!==u&&u.isAuthenticated&&t("/")}),[e,t]),(0,l.jsx)(r.A,{})}}}]);
